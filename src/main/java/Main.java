@@ -8,11 +8,15 @@ public class Main {
 
             System.out.print("$ ");
             Scanner sc = new Scanner(System.in);
-            String command = sc.nextLine();
-            if(Objects.equals(command, "exit")){
+            String input = sc.nextLine();
+            if(Objects.equals(input, "exit")){
                 break ;
+            } else if (input.startsWith("echo")) {
+                System.out.println(input.substring(5));
+            }else{
+                System.out.println(input + ": command not found");
             }
-            System.out.println(command + ": command not found");
+            
 
         }
     }
