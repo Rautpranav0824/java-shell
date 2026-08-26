@@ -5,10 +5,11 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) throws Exception {
         // TODO: Uncomment the code below to pass the first stage
+        Scanner sc = new Scanner(System.in);
         while(true) {
 
             System.out.print("$ ");
-            Scanner sc = new Scanner(System.in);
+
             String input = sc.nextLine();
             if(Objects.equals(input, "exit")){
                 break ;
@@ -17,12 +18,29 @@ public class Main {
             } else if (input.startsWith("type")) {
                 String cmd = input.substring(5);
                 System.out.println(type(cmd));
+            } else if (getPath(input.split(" ")[0] )!= null ) {
+                Process process = new ProcessBuilder(input.split(" ")).inheritIO().start() ;
+                process.waitFor();
+
             } else{
                 System.out.println(input + ": command not found");
             }
 
 
         }
+    }
+
+    public static String getPath(String command){
+        String path = System.getenv("PATH");
+        String[] pathDirs = path.split(":");
+
+        for (String dir : pathDirs){
+            File file = new File(dir,command);
+            if(file.exists() && file.canExecute()){
+                return file.getAbsolutePath();
+            }
+        }
+        return null;
     }
 
     public static String type(String command){
