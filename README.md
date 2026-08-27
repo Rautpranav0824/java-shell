@@ -1,34 +1,48 @@
 [![progress-banner](https://backend.codecrafters.io/progress/shell/120b9c91-fc45-4611-b5ac-8d22cf2c9209)](https://app.codecrafters.io/users/Rautpranav0824?r=2qF)
 
-This is a starting point for Java solutions to the
-["Build Your Own Shell" Challenge](https://app.codecrafters.io/courses/shell/overview).
+# Java Shell
 
-In this challenge, you'll build your own POSIX compliant shell that's capable of
-interpreting shell commands, running external programs and builtin commands like
-cd, pwd, echo and more. Along the way, you'll learn about shell command parsing,
-REPLs, builtin commands, and more.
+A Unix-like shell built from scratch in Java as part of the CodeCrafters Shell challenge.
 
-**Note**: If you're viewing this repo on GitHub, head over to
-[codecrafters.io](https://codecrafters.io) to try the challenge.
+## Current Features
 
-# Passing the first stage
+- Builtin commands:
+  - `exit`
+  - `echo`
+  - `type`
+  - `pwd`
+  - `cd` (absolute paths)
+- Search executables using the `PATH` environment variable
+- Check executable permissions
+- Execute external programs
+- Pass arguments to external programs
+- Maintain the shell's current working directory
 
-The entry point for your `shell` implementation is in `src/main/java/Main.java`.
-Study and uncomment the relevant code, then run the command below to execute the
-tests on our servers:
+## Tech Stack
 
-```sh
-codecrafters submit
-```
+- Java
+- Java NIO (`Path`, `Files`)
+- `ProcessBuilder`
+- Git & GitHub
 
-Time to move on to the next stage!
+## Project Status
 
-# Stage 2 & beyond
+ Things I'm working on :- 
 
-Note: This section is for stages 2 and beyond.
+Currently implementing shell navigation and command handling. More features will be added as I progress through the CodeCrafters Shell challenge.
 
-1. Ensure you have `mvn` installed locally
-1. Run `./your_program.sh` to run your program, which is implemented in
-   `src/main/java/Main.java`.
-1. Run `codecrafters submit` to submit your solution to CodeCrafters. Test
-   output will be streamed to your terminal.
+## Goal
+
+Build a functional Unix-like shell while learning about:
+
+- Operating system processes
+- Filesystems and paths
+- Environment variables
+- Standard input/output
+- Command parsing
+- Process communication
+
+## Running
+
+```bash
+./your_program.sh
