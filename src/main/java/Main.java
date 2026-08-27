@@ -22,6 +22,9 @@ public class Main {
                 Process process = new ProcessBuilder(input.split(" ")).inheritIO().start() ;
                 process.waitFor();
 
+            } else if (input.startsWith("pwd")) {
+                String workingDir = System.getProperty("user.dir");
+                System.out.println(workingDir);
             } else{
                 System.out.println(input + ": command not found");
             }
@@ -44,7 +47,7 @@ public class Main {
     }
 
     public static String type(String command){
-        String[] commands = {"exit", "echo", "type"};
+        String[] commands = {"exit", "echo", "type","pwd"};
 
         String path = System.getenv("PATH");
         String[] pathDirs = path.split(":");
