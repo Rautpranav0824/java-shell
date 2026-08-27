@@ -1,11 +1,15 @@
 import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Objects;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        // TODO: Uncomment the code below to pass the first stage
+
         Scanner sc = new Scanner(System.in);
+        String cwd = System.getProperty("user.dir");
         while(true) {
 
             System.out.print("$ ");
@@ -18,14 +22,25 @@ public class Main {
             } else if (input.startsWith("type")) {
                 String cmd = input.substring(5);
                 System.out.println(type(cmd));
-            } else if (getPath(input.split(" ")[0] )!= null ) {
-                Process process = new ProcessBuilder(input.split(" ")).inheritIO().start() ;
-                process.waitFor();
+            }
 
-            } else if (input.startsWith("pwd")) {
-                String workingDir = System.getProperty("user.dir");
-                System.out.println(workingDir);
-            } else{
+             else if (input.startsWith("pwd")) {
+                System.out.println(cwd);
+            } else if (input.startsWith("cd ")) {
+                String cmd = input.substring(3);
+                Path path = Paths.get(cmd);
+
+                if(Files.exists(path) && Files.isDirectory(path)){
+                   System.setProperty("user.dir", cmd);
+                   cwd = cmd ;
+                }else{
+                    System.out.println("cd: "+cmd+": No such file or directory");
+                }
+
+            }else if (getPath(input.split(" ")[0] )!= null ) {
+                Process process = new ProcessBuilder(input.split(" ")).inheritIO().start();
+                process.waitFor();
+            }else{
                 System.out.println(input + ": command not found");
             }
 
@@ -47,7 +62,7 @@ public class Main {
     }
 
     public static String type(String command){
-        String[] commands = {"exit", "echo", "type","pwd"};
+        String[] commands = {"exit", "echo", "type","pwd" , "cd"};
 
         String path = System.getenv("PATH");
         String[] pathDirs = path.split(":");
