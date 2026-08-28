@@ -27,17 +27,22 @@ public class Main {
              else if (input.startsWith("pwd")) {
                 System.out.println(cwd);
             } else if (input.startsWith("cd ")) {
-                String cmd = input.substring(3);
-                Path path = Paths.get(cmd);
 
-                if(Files.exists(path) && Files.isDirectory(path)){
+                String cmd = input.substring(3);
+                Path cwdPath = Paths.get(cwd);
+                Path path = Paths.get(cmd);
+                Path finalpath = cwdPath.resolve(path);
+                Path normalizedPath = finalpath.normalize();
+
+                if(Files.exists(normalizedPath) && Files.isDirectory(normalizedPath)){
                    System.setProperty("user.dir", cmd);
-                   cwd = cmd ;
+                   cwd = normalizedPath.toString() ;
                 }else{
                     System.out.println("cd: "+cmd+": No such file or directory");
                 }
 
-            }else if (getPath(input.split(" ")[0] )!= null ) {
+            }
+             else if (getPath(input.split(" ")[0] )!= null ) {
                 Process process = new ProcessBuilder(input.split(" ")).inheritIO().start();
                 process.waitFor();
             }else{
