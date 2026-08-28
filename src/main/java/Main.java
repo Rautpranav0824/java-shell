@@ -29,6 +29,9 @@ public class Main {
             } else if (input.startsWith("cd ")) {
 
                 String cmd = input.substring(3);
+                if ( cmd.equals("~")){
+                    cmd = String.valueOf(System.getenv("HOME"));
+                }
                 Path cwdPath = Paths.get(cwd);
                 Path path = Paths.get(cmd);
                 Path finalpath = cwdPath.resolve(path);
